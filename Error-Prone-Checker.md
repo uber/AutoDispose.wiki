@@ -1,5 +1,3 @@
-# Error-Prone Checker
-
 `UseAutoDispose` is an [Error-Prone](https://github.com/google/error-prone)
 check to detect missing AutoDispose scope within defined scoped elements.
 
