@@ -33,7 +33,7 @@ dependencies {
 tasks.withType(JavaCompile) {
   // Only if you want to support custom configuration
   // Below is a sample configuration which include Conductor and Activity
-  options.compilerArgs += ["-XepOpt:UseAutoDispose:ClassesWithScope"
+  options.compilerArgs += ["-XepOpt:UseAutoDispose:TypesWithScope"
                                        + "=com.bluelinelabs.conductor.Controller,android.app.Activity"]
 }
 ```
@@ -62,7 +62,7 @@ dependencies {
 tasks.withType(JavaCompile) {
   // Only if you want to support custom configuration
   // Below is a sample configuration which include Conductor and Activity
-  options.compilerArgs += ["-XepOpt:UseAutoDispose:ClassesWithScope"
+  options.compilerArgs += ["-XepOpt:UseAutoDispose:TypesWithScope"
                                        + "=com.bluelinelabs.conductor.Controller,android.app.Activity"]
 }
 ```
@@ -92,7 +92,7 @@ tasks.withType(JavaCompile) {
         <compilerArgs>
           <!-- Only if you want to support custom configuration
           Below is a sample configuration which include Conductor and Activity -->
-          <arg>--XepOpt:UseAutoDispose:ClassesWithScope=com.bluelinelabs.conductor.Controller,android.app.Activity</arg>
+          <arg>--XepOpt:UseAutoDispose:TypesWithScope=com.bluelinelabs.conductor.Controller,android.app.Activity</arg>
         </compilerArgs>
       </configuration>
       <dependencies>
@@ -156,7 +156,7 @@ By default the checker is applied to AutoDispose interfaces and standard Android
 This can be configured by [Error-Prone's command line flags](http://errorprone.info/docs/flags). The following flag is supported and takes input in a form of comma separated list of fully qualified class names of classes with scopes:
 
 ```
--XepOpt:ClassesWithScope=com.bluelinelabs.conductor.Controller,android.app.Activity
+-XepOpt:TypesWithScope=com.bluelinelabs.conductor.Controller,android.app.Activity
 ```
 
 This flag overrides the defaults, so in this case the check is now applied **only** to `Controller` and `Activity` classes.
