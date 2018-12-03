@@ -142,6 +142,8 @@ Would lead to this error at compile-time.
 
 ## Configuration
 
+### Scopes
+
 By default the checker is applied to AutoDispose interfaces and standard Android components with lifecycles:
 1. [Activity](https://developer.android.com/reference/android/app/Activity.html)
 2. [Fragment](https://developer.android.com/reference/android/app/Fragment.html)
@@ -157,3 +159,26 @@ This can be configured by [Error-Prone's command line flags](http://errorprone.i
 ```
 
 This flag overrides the defaults, so in this case the check is now applied **only** to `Controller` and `Activity` classes.
+
+### Lenient
+
+`Lenient` is a mode to ask the checker to be lenient when capturing returned `Disposable` types. What this means is that if an rx `subscribe` method is called and its returned `Disposable` is captured, AutoDispose this code is manually managing the subscription and show ignore it. The same applies for capturing the returned value of `subscribeWith` if the input type implements `Disposable`.
+
+Examples:
+
+```java
+// This is allowed in lenient mode
+Disposable d = Observable.just(1).subscribe();
+
+// This is allowed in lenient mode, because the subscribeWith arg type is Disposable
+DisposableObserver<Integer> do = Observable.just(1).subscribeWith(new DisposableObserver...)
+
+// This is not allowed in lenient mode, because the subscribeWith arg type is not Disposable
+Observer<Integer> do = Observable.just(1).subscribeWith(new Observer...)
+
+// This is not allowed in lenient mode, because the return value is not captured
+Observable.just(1).subscribe();
+
+// This is not allowed in lenient mode, because that subscribe() overload just returns void
+Observable.just(1).subscribe(new Observer...)
+```
