@@ -164,7 +164,15 @@ This flag overrides the defaults, so in this case the check is now applied **onl
 
 `Lenient` is a mode to ask the checker to be lenient when capturing returned `Disposable` types. What this means is that if an rx `subscribe` method is called and its returned `Disposable` is captured, AutoDispose this code is manually managing the subscription and show ignore it. The same applies for capturing the returned value of `subscribeWith` if the input type implements `Disposable`.
 
-Examples:
+This can be configured by [Error-Prone's command line flags](http://errorprone.info/docs/flags). The following flag is supported and takes input in a form of a boolean `true` or `false`:
+
+```
+-XepOpt:UseAutoDispose:Lenient=true
+```
+
+The default value of this is `false`.
+
+**Examples**
 
 ```java
 // This is allowed in lenient mode
