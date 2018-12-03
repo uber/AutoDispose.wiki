@@ -10,60 +10,56 @@ Below are sample configurations which pull in both the AutoDispose Error-Prone c
 #### Java
 
 ```gradle
-buildscript {
-  repositories {
-    maven {
-      url "https://plugins.gradle.org/m2/"
-    }
-  }
-}
-
 plugins {
-  id "java-library"
-  id "net.ltgt.apt" version "0.13"
-  id "net.ltgt.errorprone" version "0.0.13"
+  id "java-library" // Or whatever other java plugin you're using
+  id "net.ltgt.errorprone" version "0.6"
 }
 
 dependencies {
-  apt "com.uber.autodispose:autodispose-error-prone-checker:x.y.z" // where x.y.z is the latest version.
-
-  errorprone "com.google.errorprone:error_prone_core:2.1.3" // Or whatever the latest version is
+  errorprone "com.uber.autodispose:autodispose-error-prone:x.y.z" // where x.y.z is the latest version.
+  errorprone "com.google.errorprone:error_prone_core:2.3.2" // Or whatever the latest version is
 }
 
-tasks.withType(JavaCompile) {
-  // Only if you want to support custom configuration
-  // Below is a sample configuration which include Conductor and Activity
-  options.compilerArgs += ["-XepOpt:UseAutoDispose:TypesWithScope"
-                                       + "=com.bluelinelabs.conductor.Controller,android.app.Activity"]
+tasks.withType(JavaCompile).configureEach {
+  // Only if you want to support custom types with scopes
+  // Below is a sample configuration which includes Conductor
+  def classesWithScope = [
+      "com.bluelinelabs.conductor.Controller"
+  ]
+  options.errorprone {
+    check("UseAutoDispose", CheckSeverity.ERROR)
+    option("UseAutoDispose:TypesWithScope", classesWithScope.join(","))
+    option("UseAutoDispose:Lenient", "true")
+  }
 }
 ```
 
 #### Android
 
 ```gradle
-buildscript {
-  repositories {
-    maven {
-      url "https://plugins.gradle.org/m2/"
-    }
-  }
-}
-
 plugins {
   id "net.ltgt.errorprone" version "0.0.13"
 }
 
 dependencies {
-  annotationProcessor "com.uber.autodispose:autodispose-error-prone-checker:x.y.z" // where x.y.z is the latest version.
-
-  errorprone "com.google.errorprone:error_prone_core:2.1.3" // Or whatever the latest version is
+  errorprone "com.uber.autodispose:autodispose-error-prone-checker:x.y.z" // where x.y.z is the latest version.
+  errorprone "com.google.errorprone:error_prone_core:2.3.2" // Or whatever the latest version is
 }
 
-tasks.withType(JavaCompile) {
-  // Only if you want to support custom configuration
-  // Below is a sample configuration which include Conductor and Activity
-  options.compilerArgs += ["-XepOpt:UseAutoDispose:TypesWithScope"
-                                       + "=com.bluelinelabs.conductor.Controller,android.app.Activity"]
+// Must go in afterEvaluate
+afterEvaluate {
+  tasks.withType(JavaCompile).configureEach {
+    // Only if you want to support custom types with scopes
+    // Below is a sample configuration which includes Conductor
+    def classesWithScope = [
+        "com.bluelinelabs.conductor.Controller"
+    ]
+    options.errorprone {
+      check("UseAutoDispose", CheckSeverity.ERROR)
+      option("UseAutoDispose:TypesWithScope", classesWithScope.join(","))
+      option("UseAutoDispose:Lenient", "true")
+    }
+  }
 }
 ```
 
@@ -85,14 +81,15 @@ tasks.withType(JavaCompile) {
         <annotationProcessorPaths>
           <path>
              <groupId>com.uber.autodispose</groupId>
-             <artifactId>autodispose-error-prone-checker</artifactId>
+             <artifactId>autodispose-error-prone</artifactId>
              <version>x.y.z</version>
           </path>
         </annotationProcessorPaths>
         <compilerArgs>
           <!-- Only if you want to support custom configuration
-          Below is a sample configuration which include Conductor and Activity -->
-          <arg>--XepOpt:UseAutoDispose:TypesWithScope=com.bluelinelabs.conductor.Controller,android.app.Activity</arg>
+          Below is a sample configuration which includes Conductor -->
+          <arg>--XepOpt:UseAutoDispose:TypesWithScope=com.bluelinelabs.conductor.Controller</arg>
+          <arg>--XepOpt:UseAutoDispose:Lenient=true</arg>
         </compilerArgs>
       </configuration>
       <dependencies>
@@ -106,7 +103,7 @@ tasks.withType(JavaCompile) {
         <dependency>
           <groupId>com.google.errorprone</groupId>
           <artifactId>error_prone_core</artifactId>
-          <version>2.1.3</version>
+          <version>2.3.2</version>
         </dependency>
       </dependencies>        
     </plugin>
@@ -156,7 +153,7 @@ By default the checker is applied to AutoDispose interfaces and standard Android
 This can be configured by [Error-Prone's command line flags](http://errorprone.info/docs/flags). The following flag is supported and takes input in a form of comma separated list of fully qualified class names of classes with scopes:
 
 ```
--XepOpt:TypesWithScope=com.bluelinelabs.conductor.Controller,android.app.Activity
+-XepOpt:UseAutoDispose:TypesWithScope=com.bluelinelabs.conductor.Controller,android.app.Activity
 ```
 
 This flag overrides the defaults, so in this case the check is now applied **only** to `Controller` and `Activity` classes.
