@@ -158,7 +158,14 @@ This can be configured by [Error-Prone's command line flags](http://errorprone.i
 -XepOpt:UseAutoDispose:TypesWithScope=com.bluelinelabs.conductor.Controller,android.app.Activity
 ```
 
-This flag overrides the defaults, so in this case the check is now applied **only** to `Controller` and `Activity` classes.
+This flag adds the provided custom scopes to the default scopes mentioned above.
+
+### Overriding Scopes
+
+If you only want the error prone check to run on your custom scopes and not the default ones, you can simply override the default scopes by adding the `OverrideScopes` flag like so:
+```
+-XepOpt:UseAutoDispose:OverrideScopes=true
+```
 
 ### Lenient
 
