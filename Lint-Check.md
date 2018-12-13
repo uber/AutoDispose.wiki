@@ -8,7 +8,7 @@ For Android Java/Kotlin projects, no configuration is required as the AutoDispos
 
 The following code snippet:
 ```kotlin
-class ComponentWithLifecycle: Activity {
+class ComponentWithLifecycle : Activity {
   
   fun observeOnSomething() {
     Observable
