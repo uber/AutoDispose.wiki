@@ -20,7 +20,7 @@ class ComponentWithLifecycle : Activity {
 will produce the following error at compile-time:
 ```console
 ./gradlew build
-src/com/sample/app/ComponentWithLifecycle.kt:5: Error: Always apply an AutoDispose scope before subscribing within defined scoped elements. [AutoDisposeUsage]
+src/com/sample/app/ComponentWithLifecycle.kt:5: Error: Missing Disposable handling: Apply AutoDispose or cache the Disposable instance manually and enable lenient mode. [AutoDispose]
         .subscribe { println(it) }
         ~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 errors, 0 warnings
