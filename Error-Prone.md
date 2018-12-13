@@ -132,7 +132,7 @@ would produce the following error:
 
 ```
 ./gradlew build
-error: [UseAutoDispose] Always apply an AutoDispose scope before subscribing within defined scoped elements.
+error: [AutoDispose] Missing Disposable handling: Apply AutoDispose or cache the Disposable instance manually and enable lenient mode.
         .subscribe(new Consumer<Long>() {
                   ^
     (see https://github.com/uber/AutoDispose/wiki/Error-Prone-Checker)
