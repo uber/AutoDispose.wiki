@@ -1,4 +1,4 @@
-`UseAutoDispose` is an [Error-Prone](https://github.com/google/error-prone)
+`AutoDispose` is an [Error-Prone](https://github.com/google/error-prone)
 check to detect missing AutoDispose scope within defined scoped elements.
 
 ## Installation
@@ -27,9 +27,9 @@ tasks.withType(JavaCompile).configureEach {
       "com.bluelinelabs.conductor.Controller"
   ]
   options.errorprone {
-    check("UseAutoDispose", CheckSeverity.ERROR)
-    option("UseAutoDispose:TypesWithScope", classesWithScope.join(","))
-    option("UseAutoDispose:Lenient", "true")
+    check("AutoDispose", CheckSeverity.ERROR)
+    option("AutoDispose:TypesWithScope", classesWithScope.join(","))
+    option("UAutoDispose:Lenient", "true")
   }
 }
 ```
@@ -55,9 +55,9 @@ afterEvaluate {
         "com.bluelinelabs.conductor.Controller"
     ]
     options.errorprone {
-      check("UseAutoDispose", CheckSeverity.ERROR)
-      option("UseAutoDispose:TypesWithScope", classesWithScope.join(","))
-      option("UseAutoDispose:Lenient", "true")
+      check("AutoDispose", CheckSeverity.ERROR)
+      option("AutoDispose:TypesWithScope", classesWithScope.join(","))
+      option("AutoDispose:Lenient", "true")
     }
   }
 }
@@ -88,8 +88,8 @@ afterEvaluate {
         <compilerArgs>
           <!-- Only if you want to support custom configuration
           Below is a sample configuration which includes Conductor -->
-          <arg>--XepOpt:UseAutoDispose:TypesWithScope=com.bluelinelabs.conductor.Controller</arg>
-          <arg>--XepOpt:UseAutoDispose:Lenient=true</arg>
+          <arg>--XepOpt:AutoDispose:TypesWithScope=com.bluelinelabs.conductor.Controller</arg>
+          <arg>--XepOpt:AutoDispose:Lenient=true</arg>
         </compilerArgs>
       </configuration>
       <dependencies>
@@ -155,7 +155,7 @@ By default the checker is applied to AutoDispose interfaces and standard Android
 This can be configured by [Error-Prone's command line flags](http://errorprone.info/docs/flags). The following flag is supported and takes input in a form of comma separated list of fully qualified class names of classes with scopes:
 
 ```
--XepOpt:UseAutoDispose:TypesWithScope=com.bluelinelabs.conductor.Controller,android.app.Activity
+-XepOpt:AutoDispose:TypesWithScope=com.bluelinelabs.conductor.Controller,android.app.Activity
 ```
 
 This flag adds the provided custom scopes to the default scopes mentioned above.
@@ -164,7 +164,7 @@ This flag adds the provided custom scopes to the default scopes mentioned above.
 
 If you only want the error prone check to run on your custom scopes and not the default ones, you can simply override the default scopes by adding the `OverrideScopes` flag like so:
 ```
--XepOpt:UseAutoDispose:OverrideScopes=true
+-XepOpt:AutoDispose:OverrideScopes=true
 ```
 
 ### Lenient
@@ -174,7 +174,7 @@ If you only want the error prone check to run on your custom scopes and not the 
 This can be configured by [Error-Prone's command line flags](http://errorprone.info/docs/flags). The following flag is supported and takes input in a form of a boolean `true` or `false`:
 
 ```
--XepOpt:UseAutoDispose:Lenient=true
+-XepOpt:AutoDispose:Lenient=true
 ```
 
 The default value of this is `false`.
