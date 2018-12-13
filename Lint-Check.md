@@ -34,9 +34,8 @@ By default, the lint check is applied to AutoDispose interfaces and standard And
 1. [Activity](https://developer.android.com/reference/android/app/Activity.html)
 2. [Fragment](https://developer.android.com/reference/android/app/Fragment.html)
 3. [Support Fragment](https://developer.android.com/reference/android/support/v4/app/Fragment.html)
-4. [LifecycleScopeProvider](https://uber.github.io/AutoDispose/1.x/autodispose/com/uber/autodispose/LifecycleScopeProvider.html)
-5. [ScopeProvider](https://uber.github.io/AutoDispose/1.x/autodispose/com/uber/autodispose/ScopeProvider.html)
-6. [LifecycleOwner](https://developer.android.com/reference/android/arch/lifecycle/LifecycleOwner.html)
+4. [ScopeProvider](https://uber.github.io/AutoDispose/1.x/autodispose/com/uber/autodispose/ScopeProvider.html) (which implicitly includes [LifecycleScopeProvider](https://uber.github.io/AutoDispose/1.x/autodispose/com/uber/autodispose/LifecycleScopeProvider.html))
+5. [LifecycleOwner](https://developer.android.com/reference/android/arch/lifecycle/LifecycleOwner.html)
 
 You can add your own custom scopes that you want the lint check applied to. In your `gradle.properties` file, add the fully qualified name of your custom classes as comma-separated-values like so:
 ```groovy
