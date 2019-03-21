@@ -37,7 +37,7 @@ By default, the lint check is applied to AutoDispose interfaces and standard And
 4. [ScopeProvider](https://uber.github.io/AutoDispose/1.x/autodispose/com/uber/autodispose/ScopeProvider.html) (which implicitly includes [LifecycleScopeProvider](https://uber.github.io/AutoDispose/1.x/autodispose/com/uber/autodispose/LifecycleScopeProvider.html))
 5. [LifecycleOwner](https://developer.android.com/reference/android/arch/lifecycle/LifecycleOwner.html)
 
-You can add your own custom scopes that you want the lint check applied to. In your `gradle.properties` file, add the fully qualified name of your custom classes as comma-separated-values like so:
+You can add your own custom scopes that you want the lint check applied to. In your **app-level** `gradle.properties` file, add the fully qualified name of your custom classes as comma-separated-values like so:
 ```groovy
 autodispose.typesWithScope=com.bluelinelabs.conductor.Controller,com.sample.app.BasePresenter
 ```
@@ -45,7 +45,7 @@ The types supplied are then added to the default types listed above.
 
 ### Overriding Scopes
 
-If you only want the lint check to run on your custom scopes and not the default ones, you can simply override the default scopes by adding this in your `gradle.properties` file:
+If you only want the lint check to run on your custom scopes and not the default ones, you can simply override the default scopes by adding this in your **app-level** `gradle.properties` file:
 ```groovy
 autodispose.overrideScopes=true
 ```
@@ -54,7 +54,7 @@ autodispose.overrideScopes=true
 
 `Lenient` is a mode to ask the checker to be lenient when capturing returned Disposable types. What this means is that if an rx subscribe method is called and its returned Disposable is captured, AutoDispose this code is manually managing the subscription and show ignore it. The same applies for capturing the returned value of subscribeWith if the input type implements Disposable.
 
-This can be configured by adding the following flag to the `gradle.properties` file. 
+This can be configured by adding the following flag to the **app-level** `gradle.properties` file. 
 ```groovy
 autodispose.lenient=true
 ```
